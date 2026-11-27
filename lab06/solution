@@ -1,0 +1,13 @@
+def count_by_extension(paths):
+    counts = {}
+    for path in paths:
+        name = path.split("/")[-1]
+        if "." in name:
+            ext = name.split(".")[-1].lower()
+        else:
+            ext = ""
+        if ext in counts:
+            counts[ext] += 1
+        else:
+            counts[ext] = 1
+    return counts
