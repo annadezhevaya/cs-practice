@@ -1,10 +1,9 @@
 def parse_event(line):
-    line = line.strip()             
-    parts = line.split(' ')
-    if len(parts) < 3:
+    parts = line.split(None, 2)
+    if len(parts) != 3:
         raise ValueError("Неверное число полей")
-    time, level, *message = parts
-    message = ' '.join(message)
+    time, level, message = parts
+    message = message.strip()
     if level not in ("DEBUG", "INFO", "WARNING", "ERROR"):
         raise ValueError("Неправильный уровень")
     return {"time": time, "level": level, "message": message}
