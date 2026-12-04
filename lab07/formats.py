@@ -20,15 +20,12 @@ def convert_value(value: str):
         return True
     if value in ("false", "no"):
         return False
-    try:
+    number = value[1:] if value.startswith("-") else value
+    if number.isdecimal():
         return int(value)
-    except ValueError:
-        pass
-    if any(ch.isdigit() for ch in value):
-        try:
-            return float(value.replace(",", "."))
-        except ValueError:
-            pass
+    parts = number.split(".")
+    if len(parts) == 2 and parts[0].isdecimal() and parts[1].isdecimal():
+        return float(value)
     return value
 
 
