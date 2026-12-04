@@ -2,7 +2,7 @@ def count_by_extension(paths):
     counts = {}
     for path in paths:
         name = path.split("/")[-1]
-        if "." in name:
+        if "." in name[1:]:
             ext = name.split(".")[-1].lower()
         else:
             ext = ""
