@@ -55,3 +55,12 @@ def parse_settings(lines: list[str]) -> dict:
                 list_key = key
     return result
 
+def merge_by_key(rows: list[dict], extra: dict, key: str = "id") -> list[dict]:
+    result = []
+    for row in rows:
+        addition = extra.get(str(row[key]), {}) if key in row else {}
+        result.append({**addition, **row})
+    return result
+
+def records_to_json(records: list[dict]) -> str:
+    return json.dumps(records, ensure_ascii=False, indent=2, sort_keys=True)
