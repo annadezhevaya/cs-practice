@@ -3,18 +3,17 @@ import io
 import json
 
 
-def csv_to_records(text):
-    lines = text.splitlines()       
-    if not lines:                    
+def csv_to_records(text: str) -> list[dict]:
+    lines = text.splitlines()
+    if not lines:
         return []
-    header = lines[0].split(",")    
+    header = [name.strip() for name in lines[0].split(«,»)]
     records = []
-    for line in lines[1:]:         
-        if line == "":               
+    for line in lines[1:]:
+        if line.strip() == «»:
             continue
-        values = line.split(",")     
-        record = dict(zip(header, values))
-        records.append(record)
+        values = [value.strip() for value in line.split(«,»)]
+        records.append(dict(zip(header, values)))
     return records
 
 def convert_value(value: str):
@@ -28,7 +27,7 @@ def convert_value(value: str):
         pass
     if any(ch.isdigit() for ch in value):
         try:
-            return float(value)
+            return float(value.replace(«,», «.»))
         except ValueError:
             pass
     return value
