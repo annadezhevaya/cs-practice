@@ -20,11 +20,11 @@ def convert_value(value: str):
         return True
     if value in ("false", "no"):
         return False
-    number = value[1:] if value.startswith("-") else value
-    if number.isdecimal():
+    if value.isascii() and value.isdecimal():
         return int(value)
-    parts = number.split(".")
-    if len(parts) == 2 and parts[0].isdecimal() and parts[1].isdecimal():
+    parts = value.split(".")
+    if (len(parts) == 2 and value.isascii()
+            and parts[0].isdecimal() and parts[1].isdecimal()):
         return float(value)
     return value
 
