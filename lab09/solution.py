@@ -1,40 +1,31 @@
 import numpy as np
-from pprint import pprint
 
-def make_hours():
-    return np.array([0.0, 3.0, 6.0, 9.0, 12.0, 15.0, 18.0, 21.0])
 
-def vector_report(values):
+def make_hours() -> list[int]:
+    return np.arange(0, 22, 3).tolist()
+
+def vector_report(values: list[float]) -> dict:
+    arr = np.asarray(values)
     return {
-        "third": values[2],
-        "last": values[-1],
-        "middle": values[2:6].tolist(),
-        "every_second": values[::2].tolist(),
-        "reversed": values[::-1].tolist()
+        "third": arr[2].item(),
+        "last": arr[-1].item(),
+        "middle": arr[2:6].tolist(),
+        "every_second": arr[::2].tolist(),
+        "reversed": arr[::-1].tolist(),
     }
 
-def change_vector(values):
-    val_copy = values.copy()
-    val_copy[2:4] = 99
-    val_copy[::2] = -1
-    return val_copy
+def change_vector(values: list[float]) -> list[float]:
+    arr = np.asarray(values).copy()
+    arr[2:5] = 99
+    arr[::2] = -1
+    return arr.tolist()
 
-def cap_above(values, limit):
-    val_lim = values.copy()
-    val_lim[val_lim > limit] = limit
-    return val_lim
+def cap_above(values: list[float], limit: float) -> list[float]:
+    arr = np.asarray(values).copy()
+    arr[arr > limit] = limit
+    return arr.tolist()
 
-def celsius_to_fahrenheit(values):
-    fahrenheit = values * 9 / 5 + 32
-    return fahrenheit
+def celsius_to_fahrenheit(values: list[float]) -> list[float]:
+    arr = np.asarray(values)
+    return (arr * 9 / 5 + 32).tolist()
     
-vector = make_hours()
-vector_new = change_vector(vector)
-vector_lim = cap_above(vector)
-vector_fah = celsius_to_fahrenheit(vector)
-
-pprint(vector_report(vector))
-print(vector)
-print(vector_new)
-print(vector_lim)
-print(vector_fah)
